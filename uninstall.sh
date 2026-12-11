@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Takes Moonlit out of Vesktop and puts the earlier theme choice back. Close Vesktop first.
+set -euo pipefail
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}/vesktop"
+if pgrep -f '^/opt/vesktop/vesktop' >/dev/null || pgrep -x vesktop >/dev/null; then
+  echo "Close Vesktop first (tray icon -> Quit), then run this again."; exit 1
+fi
+bak="$(command ls -d "$cfg"/settings/.moonlit-backup* 2>/dev/null | head -1 || true)"
+if [ -n "$bak" ] && [ -f "$bak/settings.json" ]; then
+  python3 - "$cfg/settings/settings.json" "$bak/settings.json" <<'PY'
+import json, sys, os
+path, old = sys.argv[1], json.load(open(sys.argv[2]))
+d = json.load(open(path))
+d["enabledThemes"] = old.get("enabledThemes", [])
+d["useQuickCss"] = old.get("useQuickCss", False)
+tmp = path + ".tmp"
+json.dump(d, open(tmp, "w"), indent=4)
+os.replace(tmp, path)
+PY
+  echo "Your earlier theme choice is back (from $bak)."
+else
+  echo "No backup found; pick a theme yourself in Settings -> Vencord -> Themes."
+fi
+command rm -f "$cfg/themes/moonlit.theme.css"
+[ -L "$cfg/themes/selene-palette.css" ] && command rm -f "$cfg/themes/selene-palette.css"
+echo "Moonlit removed. Start Vesktop."
