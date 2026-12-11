@@ -2,6 +2,10 @@
 
 A dark theme for Discord in night blue, gold and ivory, with a moonlit sky behind everything: a crescent moon, slowly drifting aurora, twinkling stars and an occasional shooting star.
 
+![Discord with the Moonlit theme; all text is hidden](docs/screenshot.png)
+
+Discord with the theme on. All names and text in the picture are replaced by dots for privacy.
+
 ## What you need
 
 - **Vesktop** (a Discord client with Vencord built in). Plain Discord cannot load themes.
