@@ -181,6 +181,15 @@ html.reduce-motion body::before, html.reduce-motion body::after { translate: non
 }
 [role="dialog"]:not([class*="carouselModal"]):not([class*="imageModal"]) { border: 1px solid var(--ml-edge-hover) !important; border-radius: 14px !important;
   box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--ml-bg) 90%, transparent), inset 0 1px 0 rgba(255,255,255,.04) !important; }
+/* Tooltips (the name box when you hover a server, a button or an icon): solid like menus.
+   The base theme draws them with Discord's surface colours, which this theme makes see-through for the sky. */
+[class*="tooltipPrimary_"], [class*="tooltipBlack_"], [class*="tooltipGrey_"], [class*="tooltipLayer_"] [class^="tooltip_"] {
+  --background-floating: var(--ml-panel); --bg-floating: var(--ml-panel);
+  --background-surface-high: var(--ml-panel); --background-surface-higher: var(--ml-panel); --background-surface-highest: var(--ml-panel);
+  --bg-surface-overlay: var(--ml-panel); --bg-surface-overlay-tmp: var(--ml-panel); --bg-surface-raised: var(--ml-panel);
+  background-color: var(--ml-panel) !important;
+  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--ml-bg) 90%, transparent), 0 0 0 1px var(--ml-edge) !important;
+}
 [class*="backdrop_"] { background: color-mix(in srgb, var(--ml-bg) 62%, transparent) !important; backdrop-filter: none !important; }
 /* The channel or chat you are in: gold, as the active entry in Lunaris. */
 [class*="modeSelected_"] [class*="name_"], [class*="interactiveSelected_"] [class*="name_"], [class*="selected_"] > [class*="link_"] [class*="name_"] { color: var(--ml-accent-text) !important; }
