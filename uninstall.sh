@@ -22,5 +22,5 @@ else
   echo "No backup found; pick a theme yourself in Settings -> Vencord -> Themes."
 fi
 command rm -f "$cfg/themes/moonlit.theme.css"
-[ -L "$cfg/themes/selene-palette.css" ] && command rm -f "$cfg/themes/selene-palette.css"
+for f in selene-palette.css selene-night.css; do [ -L "$cfg/themes/$f" ] && command rm -f "$cfg/themes/$f"; done
 echo "Moonlit removed. Start Vesktop."

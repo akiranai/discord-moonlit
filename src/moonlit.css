@@ -1,6 +1,6 @@
 /**
  * @name Moonlit
- * @description The Lunaris house look for Discord: night blue, gold and ivory, floating cards over a moving moonlit sky.
+ * @description The Lunaris house look for Discord: night blue, gold and ivory, floating cards over a painted lake at night that moves quietly.
  * @author akiranai
  * @version 1.0.0
 */
@@ -16,14 +16,14 @@
   --ml-text: var(--selene-moonstone, #F1EADB);
   --ml-soft: var(--selene-starlight, #CFD1E6);
   --ml-muted: var(--selene-muted, #A5A9C6);
-  --ml-label: #8E93B5;
+  --ml-label: #A3A8C9;
   --ml-accent: var(--selene-accent, #E3B866);
   --ml-accent-text: color-mix(in srgb, var(--ml-accent) 55%, var(--ml-text));
   --ml-on-accent: var(--selene-void, #1A1530);
   --ml-lav: var(--selene-lavender, #A9A6FF);
   --ml-teal: var(--selene-aurora, #6FD6B0);
   --ml-rose: var(--selene-rose, #E59AAE);
-  --ml-card: color-mix(in srgb, var(--ml-panel) 66%, transparent);
+  --ml-card: color-mix(in srgb, var(--ml-panel) 72%, transparent);   /* dark enough for words over the white blossom and lilies */
   --ml-nav: color-mix(in srgb, var(--ml-bg) 55%, transparent);
   --ml-edge: color-mix(in srgb, var(--ml-lav) 10%, transparent);
   --ml-line: color-mix(in srgb, var(--ml-lav) 14%, transparent);
@@ -109,48 +109,93 @@ h1, h2, [class*="title_"][class*="defaultColor"], [class^="headerText"], [class*
   font-family: "Cormorant", "Cormorant Garamond", Georgia, serif !important; font-weight: 600 !important; letter-spacing: .01em;
 }
 
-/* ---- the sky, behind everything ---- */
-html { background-color: var(--ml-bg) !important; --px: 0; --py: 0;
-  --moon-r: clamp(44px, min(6vw, 10vh), 130px);
-  background-image:
-    url(sky:moon.webp),
-    url(sky:stars-far.svg),
-    radial-gradient(circle at calc(100% - var(--moon-r) * 1.6) calc(var(--moon-r) * .7), rgba(132,118,230,.2), rgba(132,118,230,.085) 23%, rgba(132,118,230,.025) 50%, transparent 78%),
-    radial-gradient(circle at 8% 108%, rgba(229,154,174,.07), transparent 50%),
-    linear-gradient(to bottom, transparent 62%, rgba(185,138,199,.035) 83%, rgba(185,138,199,.08) 94%, rgba(185,138,199,.12)) !important;
+/* ---- the painted night, behind everything: a still lake, moon and blossom ---- */
+/* Each picture goes through a variable: enable "selene-night.css" next to this theme and Selene's
+   pictures (--night-*, in the colours of its palette) win; without it the theme's own apply. */
+:root {
+  --ml-sky: url(night:sky.webp);
+  --ml-moon: url(night:moon.webp);
+  --ml-aurora-1: url(night:aurora-1.webp);
+  --ml-aurora-2: url(night:aurora-2.webp);
+  --ml-aurora-3: url(night:aurora-3.webp);
+  --ml-clouds-high: url(night:clouds-high.webp);
+  --ml-shore-left: url(night:shore-left.webp);
+  --ml-shore-right: url(night:shore-right.webp);
+  --ml-path-1: url(night:path-1.webp);
+  --ml-path-2: url(night:path-2.webp);
+  --ml-path-3: url(night:path-3.webp);
+  --ml-lilies-left: url(night:lilies-left.webp);
+  --ml-lilies-right: url(night:lilies-right.webp);
+  --ml-branch: url(night:branch.webp);
+  --ml-petal-1: url(night:petal-1.webp);
+}
+html { background-color: var(--selene-night-top, #05071c) !important; --px: 0; --py: 0;
+  --u: min(100vh, 62.5vw);   /* one height of the scene */
+  --hz: 67.2vh;              /* where the water begins */
+  --ml-veil: color-mix(in srgb, var(--selene-night-top, #05071c) 42%, transparent);
+  /* stars, moon and the sky with its water: the part that stands still at the very back */
+  background-image: url(sky:stars-far.svg), url(sky:stars-mid.svg), var(--night-moon, var(--ml-moon)), var(--night-sky, var(--ml-sky)) !important;
   background-repeat: no-repeat !important;
-  background-size: calc(var(--moon-r) * 8) calc(var(--moon-r) * 8), 100% 100%, auto, auto, auto !important;
-  background-position: right calc(var(--moon-r) * -2.6) top calc(var(--moon-r) * -2.7), 0 0, 0 0, 0 0, 0 0 !important;
+  background-size: 100% calc(var(--hz) - var(--u) * .2), 100% calc(var(--hz) - var(--u) * .2), calc(var(--u) * .68) calc(var(--u) * .68), max(100vw, 240vh) 100% !important;
+  background-position: 0 0, 0 0, right calc(var(--u) * -.108) top calc(var(--u) * -.135), 50% 0 !important;
   background-attachment: fixed !important;
 }
+@media (max-aspect-ratio: 1/1) { html { --u: 90vw; } }
 body, #app-mount, [class^="bg_"] { background: transparent !important; }
-html::before, html::after, body::before, body::after, #app-mount::before, #app-mount::after,
-[class^="appAsidePanelWrapper_"]::before, [class^="appAsidePanelWrapper_"]::after,
-[class^="notAppAsidePanel_"]::before, [class^="notAppAsidePanel_"]::after {
+html::before,
+html::after,
+body::before,
+body::after,
+#app-mount::before,
+#app-mount::after,
+[class^="appAsidePanelWrapper_"]::before,
+[class^="appAsidePanelWrapper_"]::after,
+[class^="notAppAsidePanel_"]::before,
+[class^="notAppAsidePanel_"]::after,
+[class^="notAppAsidePanel_"] > [class^="app_"]::before,
+[class^="notAppAsidePanel_"] > [class^="app_"]::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%;
+  animation-play-state: var(--ml-play, running) !important;
 }
-/* aurora: three frames fading into each other, each drifting a little. Everything moves in small
-   steps (aurora 4 a second, as in Lunaris): a smooth animation makes Discord redraw its whole window
-   144 times a second, measured at about 13% of a processor core; stepped it is about 3%. */
-html::before, html::after, #app-mount::before { bottom: auto; height: 52vh; opacity: 0; will-change: opacity, transform;
-  animation: ml-aur 90s steps(360, end) infinite, ml-drift 47s steps(188, end) infinite alternate; }
-html::before { background-image: url(sky:aurora-1.webp); }
-html::after { background-image: url(sky:aurora-2.webp); animation-delay: -60s, -13s; }
-#app-mount::before { background-image: url(sky:aurora-4.webp); animation-delay: -30s, -29s; }
+/* In front of everything that moves: far hills, lilies, the branch, and over all of them a veil of
+   night so that words stay easy to read. (html::after is the last of the layers, so it is on top.) */
+html::after {
+  background-image: linear-gradient(var(--ml-veil), var(--ml-veil)), var(--night-branch, var(--ml-branch)), var(--night-lilies-left, var(--ml-lilies-left)), var(--night-lilies-right, var(--ml-lilies-right)), var(--night-shore-left, var(--ml-shore-left)), var(--night-shore-right, var(--ml-shore-right));
+  background-size: 100% 100%, calc(var(--u) * .75) calc(var(--u) * .55), calc(var(--u) * .76) calc(var(--u) * .3167), calc(var(--u) * .76) calc(var(--u) * .3167), calc(var(--u) * 1.15) calc(var(--u) * .38), calc(var(--u) * .92) calc(var(--u) * .33);
+  background-position: 0 0, right top, left bottom, right bottom, left calc(var(--u) * -.10) top calc(var(--hz) - var(--u) * .192), right calc(var(--u) * -.16) top calc(var(--hz) - var(--u) * .142);
+}
+/* Everything below moves in small steps (four a second, as before): a smooth animation makes Discord
+   redraw its whole window at the screen's rate, which was measured at several times the work. */
+/* northern light: three states fading into each other, each drifting a little. Each is laid twice,
+   so that it still shows through the panels. */
+html::before, body::before, #app-mount::before { bottom: auto; height: 66vh; opacity: 0; will-change: opacity, transform;
+  animation: ml-aur 90s steps(48, end) infinite, ml-drift 47s steps(188, end) infinite alternate; }
+html::before { background-image: var(--night-aurora-1, var(--ml-aurora-1)), var(--night-aurora-1, var(--ml-aurora-1)); }
+body::before { background-image: var(--night-aurora-2, var(--ml-aurora-2)), var(--night-aurora-2, var(--ml-aurora-2)); animation-delay: -60s, -13s; }
+#app-mount::before { background-image: var(--night-aurora-3, var(--ml-aurora-3)), var(--night-aurora-3, var(--ml-aurora-3)); animation-delay: -30s, -29s; }
 @keyframes ml-aur { 0%, 20% { opacity: 1; } 33.3%, 86.7% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes ml-drift { from { transform: translate3d(-2.5%, 0, 0) scale(1.06, 1); } to { transform: translate3d(2.5%, 1.5%, 0) scale(1.06, 1.08); } }
-/* stars: the middle and near ones shift a few pixels toward where the pointer is */
-body::before { background-image: url(sky:stars-mid.svg); translate: calc(var(--px) * 9px) calc(var(--py) * 6px); transition: translate 1.4s cubic-bezier(.2,.7,.2,1); }
-body::after { background-image: url(sky:stars-near.svg); translate: calc(var(--px) * 16px) calc(var(--py) * 11px); transition: translate 1.4s cubic-bezier(.2,.7,.2,1); }
-[class^="appAsidePanelWrapper_"]::before, [class^="appAsidePanelWrapper_"]::after, [class^="notAppAsidePanel_"]::before, [class^="notAppAsidePanel_"]::after {
-  translate: calc(var(--px) * 16px) calc(var(--py) * 11px); transition: translate 1.4s cubic-bezier(.2,.7,.2,1); animation: ml-tw 5.3s steps(4, end) infinite; will-change: opacity; }
-[class^="appAsidePanelWrapper_"]::before { background-image: url(sky:twinkle-1.svg); }
-[class^="appAsidePanelWrapper_"]::after { background-image: url(sky:twinkle-2.svg); animation-duration: 7.1s; animation-delay: -2s; }
-[class^="notAppAsidePanel_"]::before { background-image: url(sky:twinkle-3.svg); animation-duration: 8.9s; animation-delay: -5s; }
-[class^="notAppAsidePanel_"]::after { background-image: url(sky:twinkle-4.svg); animation-duration: 11.3s; animation-delay: -3s; }
+/* a bank of cloud above the far shore; the picture repeats without a seam */
+#app-mount::after { inset: auto; left: 0; top: calc(var(--hz) - var(--u) * .312); width: calc(100vw + var(--u) * 4.6); height: calc(var(--u) * .24);
+  background-image: var(--night-clouds-high, var(--ml-clouds-high)); background-repeat: repeat-x; background-size: calc(var(--u) * 4.6) 100%; will-change: transform;
+  animation: ml-cloud 1500s steps(6000, end) infinite; }
+@keyframes ml-cloud { to { transform: translate3d(calc(var(--u) * -4.6), 0, 0); } }
+/* the moon's path on the water */
+[class^="appAsidePanelWrapper_"]::before, [class^="appAsidePanelWrapper_"]::after, [class^="notAppAsidePanel_"]::before {
+  inset: auto; right: calc(var(--u) * -.188); width: calc(var(--u) * .84); top: var(--hz); bottom: 0; opacity: 0; will-change: opacity;
+  animation: ml-path 6s steps(8, end) infinite; }
+[class^="appAsidePanelWrapper_"]::before { background-image: var(--night-path-1, var(--ml-path-1)); }
+[class^="appAsidePanelWrapper_"]::after { background-image: var(--night-path-2, var(--ml-path-2)); animation-delay: -2s; }
+[class^="notAppAsidePanel_"]::before { background-image: var(--night-path-3, var(--ml-path-3)); animation-delay: -4s; }
+@keyframes ml-path { 0%, 100% { opacity: .15; } 33.3% { opacity: 1; } 66.7% { opacity: .15; } }
+/* twinkling stars, in the sky only; they shift a few pixels toward where the pointer is */
+[class^="notAppAsidePanel_"]::after, [class^="notAppAsidePanel_"] > [class^="app_"]::before { bottom: auto; height: calc(var(--hz) - var(--u) * .2); will-change: opacity;
+  translate: calc(var(--px) * 16px) calc(var(--py) * 11px); transition: translate 1.4s cubic-bezier(.2,.7,.2,1); animation: ml-tw 7.1s steps(4, end) infinite; }
+[class^="notAppAsidePanel_"]::after { background-image: url(sky:twinkle-1.svg), url(sky:twinkle-3.svg), url(sky:stars-near.svg); }
+[class^="notAppAsidePanel_"] > [class^="app_"]::before { background-image: url(sky:twinkle-2.svg), url(sky:twinkle-4.svg); animation-duration: 11.3s; animation-delay: -3s; }
 @keyframes ml-tw { 0%, 100% { opacity: 1; } 18% { opacity: .55; } 31% { opacity: .95; } 52% { opacity: .35; } 70% { opacity: .9; } 84% { opacity: .6; } }
 /* a shooting star: three paths in a 190 s round (gaps of 62, 69 and 59 s) */
-#app-mount::after { inset: 0 auto auto 0; width: 150px; height: 2px; border-radius: 2px; opacity: 0; transform-origin: 100% 50%;
+body::after { inset: 0 auto auto 0; width: 150px; height: 2px; border-radius: 2px; opacity: 0; transform-origin: 100% 50%;
   background: linear-gradient(90deg, transparent, rgba(207,205,238,.35) 70%, rgba(241,234,219,.95)); animation: ml-shoot 190s linear -182s infinite; }
 @keyframes ml-shoot {
   0% { opacity: 0; transform: translate(22vw, 6vh) rotate(20deg); } .08%, .3% { opacity: 1; }
@@ -160,21 +205,42 @@ body::after { background-image: url(sky:stars-near.svg); translate: calc(var(--p
   68.9% { opacity: 0; transform: translate(6vw, 10vh) rotate(16deg); } 68.98%, 69.2% { opacity: 1; }
   69.5%, 100% { opacity: 0; transform: translate(19vw, 17vh) rotate(16deg); }
 }
+/* now and then one petal comes loose from the branch and comes to rest on the water */
+[class^="notAppAsidePanel_"] > [class^="app_"]::after { inset: 0 auto auto 0; width: calc(var(--u) * .017); height: calc(var(--u) * .017);
+  background-image: var(--night-petal-1, var(--ml-petal-1)); opacity: 0; will-change: transform, opacity; animation: ml-fall 46s infinite; }
+@keyframes ml-fall {
+  0% { opacity: 0; transform: translate3d(calc(100vw - var(--u) * .42), calc(var(--u) * .33), 0) rotate(0deg); animation-timing-function: steps(88); }
+  2% { opacity: .95; animation-timing-function: steps(8); }
+  8% { transform: translate3d(calc(100vw - var(--u) * .54), calc(var(--u) * .43), 0) rotate(70deg) scaleY(.6); animation-timing-function: steps(66); }
+  14% { transform: translate3d(calc(100vw - var(--u) * .60), calc(var(--u) * .52), 0) rotate(40deg); animation-timing-function: steps(77); }
+  21% { transform: translate3d(calc(100vw - var(--u) * .74), calc(var(--u) * .62), 0) rotate(130deg) scaleY(.5); animation-timing-function: steps(55); }
+  26% { opacity: .9; transform: translate3d(calc(100vw - var(--u) * .80), calc(var(--u) * .735), 0) rotate(110deg) scaleY(.35); animation-timing-function: steps(66); }
+  32%, 100% { opacity: 0; transform: translate3d(calc(100vw - var(--u) * .815), calc(var(--u) * .737), 0) rotate(110deg) scaleY(.35); }
+}
 /* pointer zones: server and channel lists (left), chat (middle), member list (right), message box (low) */
 html:has([class*="guilds_"]:hover, [class*="sidebarList_"]:hover) { --px: -1; --py: .2; }
 html:has([class^="chat_"]:hover, main:hover, [class*="peopleColumn_"]:hover) { --px: .1; --py: -.5; }
 html:has(aside:hover, [class*="membersWrap_"]:hover, [class*="nowPlayingColumn_"]:hover) { --px: 1; --py: .3; }
 html:has(form:hover, [class*="channelTextArea_"]:hover, [class^="panels_"]:hover) { --px: .3; --py: 1; }
-/* The sky moves only while Discord is the window in front, and not at all with reduced motion. */
-html:not(.app-focused)::before, html:not(.app-focused)::after, html:not(.app-focused) #app-mount::before, html:not(.app-focused) #app-mount::after,
-html:not(.app-focused) [class^="appAsidePanelWrapper_"]::before, html:not(.app-focused) [class^="appAsidePanelWrapper_"]::after,
-html:not(.app-focused) [class^="notAppAsidePanel_"]::before, html:not(.app-focused) [class^="notAppAsidePanel_"]::after { animation-play-state: paused; }
-html.reduce-motion::before, html.reduce-motion #app-mount::after, html.reduce-motion [class^="appAsidePanelWrapper_"]::before, html.reduce-motion [class^="appAsidePanelWrapper_"]::after,
-html.reduce-motion [class^="notAppAsidePanel_"]::before, html.reduce-motion [class^="notAppAsidePanel_"]::after, html.reduce-motion::after, html.reduce-motion #app-mount::before { animation: none; }
-html.reduce-motion::before { opacity: 1; }
-html.reduce-motion body::before, html.reduce-motion body::after { translate: none; }
+/* The night moves only while Discord is the window in front, and not at all with reduced motion. */
+html:not(.app-focused) { --ml-play: paused; }
+html.reduce-motion::before,
+html.reduce-motion::after,
+html.reduce-motion body::before,
+html.reduce-motion body::after,
+html.reduce-motion #app-mount::before,
+html.reduce-motion #app-mount::after,
+html.reduce-motion [class^="appAsidePanelWrapper_"]::before,
+html.reduce-motion [class^="appAsidePanelWrapper_"]::after,
+html.reduce-motion [class^="notAppAsidePanel_"]::before,
+html.reduce-motion [class^="notAppAsidePanel_"]::after,
+html.reduce-motion [class^="notAppAsidePanel_"] > [class^="app_"]::before,
+html.reduce-motion [class^="notAppAsidePanel_"] > [class^="app_"]::after { animation: none !important; translate: none !important; }
+html.reduce-motion::before, html.reduce-motion [class^="appAsidePanelWrapper_"]::before { opacity: 1; }
 
 /* ---- Lunaris touches ---- */
+/* The server rail holds pictures, not words: it is thinner, so that the lilies show there. */
+[class*="guilds_"] { --bg-4: color-mix(in srgb, var(--ml-panel) 50%, transparent); }
 /* Things that stand in front (dialogs, settings, menus, pop-ups) are solid panels with a gold edge. */
 [role="dialog"]:not([class*="carouselModal"]):not([class*="imageModal"]), [class*="standardSidebarView_"], [class^="menu_"], [class*="popout_"], [class*="autocomplete_"] {
   background-color: var(--ml-panel) !important;
