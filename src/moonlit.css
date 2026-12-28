@@ -26,7 +26,6 @@
   /* The pane: night blue, let through a little. Whatever lies behind the window comes through it blurred. */
   --ml-night: var(--selene-night-top, #05071c);
   --ml-blue: var(--selene-night-middle, #3a55b8);
-  --ml-petal: color-mix(in srgb, var(--selene-night-light, #e6ecff) 52%, var(--ml-blue));
   --ml-card: transparent;
   --ml-edge: color-mix(in srgb, var(--ml-lav) 11%, transparent);
   --ml-line: color-mix(in srgb, var(--ml-lav) 14%, transparent);
@@ -128,29 +127,23 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 3; pointer-event
 [class^="panels_"] { border-top: 1px solid var(--ml-edge) !important; border-right: 1px solid var(--ml-edge) !important; }
 [class*="membersWrap_"], [class*="nowPlayingColumn_"], [class*="searchResultsWrap_"] { border-left: 1px solid var(--ml-edge) !important; }
 
-/* ---- petals: they drift by behind the glass, far ones as soft lights, near ones clear; now and then one lands on the pane ---- */
-/* Each layer is one picture, repeated. The picture gives light and shape, --ml-petal the colour, so they follow the palette.
-   They move in small steps (20 to 30 a second): a smooth animation makes Discord redraw its window at the screen's full rate. */
-:root { --ml-far: url(petals:far.webp); --ml-mid: url(petals:mid.webp); --ml-near: url(petals:near.webp); --ml-one: url(petals:one.webp); }
+/* ---- petals: a film of real ones behind the words (moonlit/petals.avif, and moonlit/dust.avif for the gold dust) ---- */
+/* The films hold only light and dark: they are used as masks, so the colours come from the palette. Two layers from one film: the petal,
+   and its brightest places once more, nearly white. The pictures lie beside this file, in the folder moonlit/. */
+:root { --ml-petal: color-mix(in oklab, var(--selene-night-light, #e6ecff) 44%, color-mix(in oklab, var(--ml-blue) 50%, var(--ml-lav)));
+  --ml-petal-warm: color-mix(in oklab, var(--ml-petal) 42%, var(--ml-rose)); --ml-petal-light: color-mix(in oklab, var(--selene-night-light, #e6ecff) 66%, white);
+  --ml-spark: color-mix(in oklab, var(--selene-night-warm, #ffe2a8) 84%, var(--ml-rose)); }
 html::before, html::after, #app-mount::before {
-  content: ""; position: fixed; z-index: -1; pointer-events: none; left: 0; top: calc(-1 * var(--th)); width: calc(100vw + var(--tw)); height: calc(100vh + var(--th));
-  background: var(--pic) var(--at, 0 0) / var(--tw) var(--th) repeat var(--ml-petal); background-blend-mode: luminosity; mask: var(--pic) var(--at, 0 0) / var(--tw) var(--th) repeat; will-change: translate, transform; }
-html::before { --pic: var(--ml-far); opacity: .72; --tw: 2200px; --th: 1500px; animation: ml-drift 186s steps(3720, end) -31s infinite, ml-sway 13s steps(260, end) infinite alternate; }
-html::after { --pic: var(--ml-mid); --tw: 1700px; --th: 1200px; --at: 500px 300px; animation: ml-drift 104s steps(2600, end) -12s infinite, ml-sway 9.5s steps(230, end) -3s infinite alternate; }
-#app-mount::before { --pic: var(--ml-near); --tw: 1900px; --th: 1400px; --at: 900px 100px; animation: ml-drift 88s steps(2640, end) -40s infinite, ml-sway 7.3s steps(220, end) -2s infinite alternate; }
-@keyframes ml-drift { to { translate: calc(-1 * var(--tw)) var(--th); } }
-@keyframes ml-sway { from { transform: translate3d(-14px, 0, 0) rotate(-.5deg); } to { transform: translate3d(16px, 7px, 0) rotate(.6deg); } }
-/* the one that lands: it comes in large and soft, is clear when it touches the glass, rests, and slides off */
-#app-mount::after { content: ""; position: fixed; z-index: 2; pointer-events: none; left: 71vw; top: 63vh; width: 26px; height: 26px; opacity: 0;
-  background: var(--ml-one) center / contain no-repeat var(--ml-petal); background-blend-mode: luminosity; mask: var(--ml-one) center / contain no-repeat; animation: ml-land 97s linear -20s infinite; }
-@keyframes ml-land { 0% { opacity: 0; translate: 210px -330px; rotate: -150deg; scale: 2.4 1.6; } 1.2% { opacity: .35; } 3.5% { opacity: .8; translate: 60px -120px; rotate: -70deg; scale: 1.5 .7; }
-  5.1% { translate: 26px -48px; rotate: -20deg; scale: 1.25 1.2; animation-timing-function: ease-out; } 6.7% { opacity: 1; translate: 0 0; rotate: 24deg; scale: 1; }
-  24% { opacity: 1; translate: 0 5px; rotate: 27deg; scale: 1; animation-timing-function: ease-in; } 28% { translate: -9px 60px; rotate: 48deg; } 31% { opacity: .95; translate: -30px 190px; rotate: 130deg; scale: 1 .6; }
-  35%, 100% { opacity: 0; translate: -120px 460px; rotate: 300deg; scale: 1.2 .8; } }
-/* They move only while Discord is the window in front, and with reduced motion there are none. */
-html::before, html::after, #app-mount::before, #app-mount::after { animation-play-state: var(--ml-play, running) !important; }
-html:not(.app-focused) { --ml-play: paused; }
-html.reduce-motion::before, html.reduce-motion::after, html.reduce-motion #app-mount::before, html.reduce-motion #app-mount::after { display: none !important; }
+  content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; mask: url(moonlit/petals.avif) center / cover no-repeat luminance; transition: opacity 1.4s ease, visibility 0s; }
+html::before { background: radial-gradient(95% 110% at 6% 104%, var(--ml-petal-warm) 0%, var(--ml-petal) 62%); opacity: .72; }
+#app-mount::before { background: var(--ml-petal-light); mask: url(moonlit/petals.avif) center / cover no-repeat luminance intersect, url(moonlit/petals.avif) center / cover no-repeat luminance; opacity: .78; }
+html::after { background: var(--ml-spark); mask-image: url(moonlit/dust.avif); opacity: .92; }
+/* Only while Discord is the window in front: behind other windows they fade away and cost nothing. With reduced motion there are none. */
+html:not(.app-focused)::before, html:not(.app-focused)::after, html:not(.app-focused) #app-mount::before { opacity: 0; visibility: hidden; transition: opacity 1.4s ease, visibility 0s 1.4s; }
+html.reduce-motion::before, html.reduce-motion::after, html.reduce-motion #app-mount::before { display: none !important; }
+/* Words stay clear when a petal passes behind them: a soft dark halo. */
+[class*="chatContent_"], [class*="sidebarList_"], [class*="membersWrap_"] { text-shadow: 0 0 2px color-mix(in srgb, var(--ml-night) 95%, transparent), 0 0 6px color-mix(in srgb, var(--ml-night) 80%, transparent); }
+[class*="chatContent_"] button, [class*="sidebarList_"] button, [class*="Badge_"], [class*="botTag"] { text-shadow: none; }
 
 /* ---- Lunaris touches ---- */
 /* Things that stand in front (dialogs, settings, menus, pop-ups) are solid panels with a gold edge. */
