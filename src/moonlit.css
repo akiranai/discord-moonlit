@@ -127,20 +127,24 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 3; pointer-event
 [class^="panels_"] { border-top: 1px solid var(--ml-edge) !important; border-right: 1px solid var(--ml-edge) !important; }
 [class*="membersWrap_"], [class*="nowPlayingColumn_"], [class*="searchResultsWrap_"] { border-left: 1px solid var(--ml-edge) !important; }
 
-/* ---- petals: a film of real ones behind the words (moonlit/petals.avif, and moonlit/dust.avif for the gold dust) ---- */
-/* The films hold only light and dark: they are used as masks, so the colours come from the palette. Two layers from one film: the petal,
-   and its brightest places once more, nearly white. The pictures lie beside this file, in the folder moonlit/. */
+/* ---- petals: a film of real ones behind the words, and a second film for the gold dust ---- */
+/* The films hold only light and dark. They are used as masks, so the colours come from the palette. The build writes them into this file,
+   because Discord's engine takes no masks from files beside a theme. Two layers come from one film: the petal (html::before), and its brightest
+   places once more, nearly white (head::before inside head, so the film cuts it twice). One rule for all three keeps the film in here only once. */
 :root { --ml-petal: color-mix(in oklab, var(--selene-night-light, #e6ecff) 44%, color-mix(in oklab, var(--ml-blue) 50%, var(--ml-lav)));
   --ml-petal-warm: color-mix(in oklab, var(--ml-petal) 42%, var(--ml-rose)); --ml-petal-light: color-mix(in oklab, var(--selene-night-light, #e6ecff) 66%, white);
   --ml-spark: color-mix(in oklab, var(--selene-night-warm, #ffe2a8) 84%, var(--ml-rose)); }
-html::before, html::after, #app-mount::before {
-  content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; mask: url(moonlit/petals.avif) center / cover no-repeat luminance; transition: opacity 1.4s ease, visibility 0s; }
+html::before, html::after, head { position: fixed; z-index: -1; inset: 0; pointer-events: none; transition: opacity 1.4s ease, visibility 0s; }
+html::before, html::after, head::before { content: ""; }
+html::before, html::after, head, head::before { mask: none center / cover no-repeat luminance; }
+html::before, head, head::before { mask-image: url(petals:petals.avif); }
+html::after { mask-image: url(petals:dust.avif); background: var(--ml-spark); opacity: .92; }
 html::before { background: radial-gradient(95% 110% at 6% 104%, var(--ml-petal-warm) 0%, var(--ml-petal) 62%); opacity: .72; }
-#app-mount::before { background: var(--ml-petal-light); mask: url(moonlit/petals.avif) center / cover no-repeat luminance intersect, url(moonlit/petals.avif) center / cover no-repeat luminance; opacity: .78; }
-html::after { background: var(--ml-spark); mask-image: url(moonlit/dust.avif); opacity: .92; }
+head { display: block; opacity: .78; }
+head::before { position: absolute; inset: 0; background: var(--ml-petal-light); }
 /* Only while Discord is the window in front: behind other windows they fade away and cost nothing. With reduced motion there are none. */
-html:not(.app-focused)::before, html:not(.app-focused)::after, html:not(.app-focused) #app-mount::before { opacity: 0; visibility: hidden; transition: opacity 1.4s ease, visibility 0s 1.4s; }
-html.reduce-motion::before, html.reduce-motion::after, html.reduce-motion #app-mount::before { display: none !important; }
+html:not(.app-focused)::before, html:not(.app-focused)::after, html:not(.app-focused) > head { opacity: 0; visibility: hidden; transition: opacity 1.4s ease, visibility 0s 1.4s; }
+html.reduce-motion::before, html.reduce-motion::after, html.reduce-motion > head { display: none !important; }
 /* Words stay clear when a petal passes behind them: a soft dark halo. */
 [class*="chatContent_"], [class*="sidebarList_"], [class*="membersWrap_"] { text-shadow: 0 0 2px color-mix(in srgb, var(--ml-night) 95%, transparent), 0 0 6px color-mix(in srgb, var(--ml-night) 80%, transparent); }
 [class*="chatContent_"] button, [class*="sidebarList_"] button, [class*="Badge_"], [class*="botTag"] { text-shadow: none; }

@@ -19,9 +19,6 @@ if [ ! -d "$bak" ] && ! compgen -G "$cfg/settings/.moonlit-backup-*" >/dev/null;
   echo "Your earlier settings were copied to $bak"
 fi
 
-# The films first: Vesktop loads a theme anew as soon as its file changes.
-mkdir -p "$cfg/themes/moonlit"
-command cp -f "$here"/dist/moonlit/*.avif "$cfg/themes/moonlit/"
 command cp -f "$here/dist/moonlit.theme.css" "$cfg/themes/moonlit.theme.css"
 [ "$solid" = yes ] && printf '\n:root { --ml-solid: var(--selene-night-top, #05071c); }\n' >> "$cfg/themes/moonlit.theme.css"
 if [ "$follow" = yes ]; then
