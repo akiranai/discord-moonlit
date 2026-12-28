@@ -17,6 +17,19 @@ tmp = path + ".tmp"
 json.dump(d, open(tmp, "w"), indent=4)
 os.replace(tmp, path)
 PY
+  if [ -f "$bak/vesktop-settings.json" ] && [ -f "$cfg/settings.json" ]; then
+    python3 - "$cfg/settings.json" "$bak/vesktop-settings.json" <<'PY'
+import json, sys, os
+path, old = sys.argv[1], json.load(open(sys.argv[2]))
+d = json.load(open(path))
+for k in ("customTitleBar", "transparencyOption"):
+    if k in old: d[k] = old[k]
+    else: d.pop(k, None)
+tmp = path + ".tmp"
+json.dump(d, open(tmp, "w"), indent=4)
+os.replace(tmp, path)
+PY
+  fi
   echo "Your earlier theme choice is back (from $bak)."
 else
   echo "No backup found; pick a theme yourself in Settings -> Vencord -> Themes."
