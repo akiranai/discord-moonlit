@@ -7,9 +7,11 @@
 /* Layout and the long list of Discord's own colour names come from the Midnight theme
    (refact0r, MIT); this file gives it the Lunaris colours, type and the glass. */
 @import url("https://refact0r.github.io/midnight-discord/build/midnight.css");
+/* Selene's palette, when install.sh --follow-selene has put it beside this file; without it nothing happens. */
+@import url("selene-palette.css");
 
-/* ---- Lunaris colours. Each can be replaced by Selene's palette: enable "selene-palette.css"
-   next to this theme and the --selene-* values win; without it the fixed Lunaris values apply. ---- */
+/* ---- Lunaris colours. With Selene's palette (selene-palette.css, see above)
+   the --selene-* values win; without it the fixed Lunaris values apply. ---- */
 :root {
   --ml-bg: var(--selene-void, #0B0E20);
   --ml-panel: var(--selene-indigo, #171B38);

@@ -33,7 +33,7 @@ fi
 
 if pgrep -f '^/opt/vesktop/vesktop' >/dev/null || pgrep -x vesktop >/dev/null; then
   echo "Theme file installed. Vesktop is running, so switch it on yourself:"
-  echo "  Settings -> Vencord -> Themes: tick Moonlit$([ "$follow" = yes ] && echo ', selene-palette'), untick the others,"
+  echo "  Settings -> Vencord -> Themes: tick Moonlit, untick the others,"
   echo "  and turn off 'Enable Custom CSS' (the old quick CSS would repaint the colours)."
   [ "$solid" = yes ] || echo "  For the glass: Settings -> Vesktop: Discord Titlebar on, Transparency not None, then restart Vesktop."
 else
@@ -45,7 +45,7 @@ def save(path, d):
     os.replace(tmp, path)
 vencord, vesktop, follow, solid = sys.argv[1], sys.argv[2], sys.argv[3] == "yes", sys.argv[4] == "yes"
 d = json.load(open(vencord))
-d["enabledThemes"] = ["moonlit.theme.css"] + (["selene-palette.css"] if follow else [])
+d["enabledThemes"] = ["moonlit.theme.css"]   # it brings the palette along by itself
 d["useQuickCss"] = False
 save(vencord, d)
 # The window lets the desktop through only with both of these.
